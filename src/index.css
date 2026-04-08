@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --color-primary: #00fd87;
+  --color-primary-dim: #00ed7e;
+  --color-on-primary: #006532;
+  --color-on-primary-fixed: #004621;
+  
+  --color-secondary: #00e3fd;
+  --color-secondary-dim: #00d4ec;
+  --color-on-secondary: #004d57;
+  --color-on-secondary-fixed: #003a42;
+  
+  --color-tertiary: #ac89ff;
+  --color-tertiary-dim: #874cff;
+  --color-on-tertiary: #290067;
+  
+  --color-surface: #0c0e12;
+  --color-surface-dim: #0c0e12;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #111318;
+  --color-surface-container: #171a1f;
+  --color-surface-container-high: #1d2025;
+  --color-surface-container-highest: #23262c;
+  
+  --color-on-surface: #f6f6fc;
+  --color-on-surface-variant: #aaabb0;
+  --color-outline: #74757a;
+  --color-outline-variant: #46484d;
+  
+  --color-error: #ff716c;
+  --color-error-dim: #d7383b;
+
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Manrope", sans-serif;
+}
+
+@utility cp-font-body {
+  font-family: "Inter", sans-serif;
+}
+
+@utility cp-font-headline {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+@utility cp-font-label {
+  font-family: "Manrope", sans-serif;
+}
+
+@utility grid-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+@utility glass-panel {
+  background-color: rgba(35, 38, 44, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(70, 72, 77, 0.15);
+}
+
+body {
+  background-color: #0c0e12;
+  color: #e1e3e4;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-attachment: fixed;
+}
+
+body ::selection {
+  background-color: #00fd87;
+  color: #00391a;
+}
+
+/* Surface Hierarchy Classes */
+.surface-l0 { background-color: #0c0e12; }
+.surface-l1 { background-color: #111318; }
+.surface-l2 { background-color: #171a1f; }
+.surface-l3 { background-color: #1d2025; }
+
+.ghost-border {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pulse-glow {
+  animation: pulse-glow-neon 3s infinite;
+}
+
+@keyframes pulse-glow-neon {
+  0%, 100% { box-shadow: 0 0 30px rgba(0, 253, 135, 0.04); }
+  50% { box-shadow: 0 0 60px rgba(0, 253, 135, 0.08); }
+}
+
+.animate-spin-slow {
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Material Symbols Integration */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background-color: #0c0e12;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(74, 75, 80, 0.3);
+  border-radius: 9999px;
+  transition: background-color 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 253, 135, 0.3);
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+/* Form Styles */
+input, select, textarea {
+  background-color: #23262c;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  color: #f6f6fc;
+  transition: all 0.2s;
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #74757a;
+}
+
+input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 1px rgba(0, 227, 253, 0.4);
+}
+
+/* Buttons */
+.btn-primary {
+  font-family: "Manrope", sans-serif;
+  background: linear-gradient(135deg, #a4ffb9 0%, #00fd87 100%);
+  color: #004621;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 20px rgba(0, 253, 135, 0.1);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px rgba(0, 253, 135, 0.2);
+}
+
+.btn-secondary {
+  font-family: "Manrope", sans-serif;
+  background-color: transparent;
+  color: #00fd87;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 253, 135, 0.2);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(0, 253, 135, 0.05);
+  border-color: rgba(0, 253, 135, 0.4);
+}
