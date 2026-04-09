@@ -1,9 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  LayoutDashboard, Award, History, ArrowRight, 
-  CheckCircle2, AlertCircle, TrendingUp, Target, 
-  Cpu, Zap, ChevronRight
+  ArrowRight, CheckCircle2, Zap, Cpu, Target, 
+  Activity, ShieldCheck, Download, BarChart3, Lock
 } from 'lucide-react';
 
 interface SummaryScreenProps {
@@ -13,176 +12,200 @@ interface SummaryScreenProps {
 }
 
 const SummaryScreen: React.FC<SummaryScreenProps> = ({ history, userData, onRestart }) => {
+  const parseScore = (score: any) => {
+    if (typeof score === 'number') return score;
+    if (typeof score === 'string') {
+      const match = score.match(/(\d+)/);
+      return match ? parseInt(match[1]) : 0;
+    }
+    return 0;
+  };
+
   const averageScore = history.length > 0 
-    ? (history.reduce((acc, item) => acc + (item.score || 0), 0) / history.length).toFixed(1)
+    ? (history.reduce((acc, item) => acc + parseScore(item.score), 0) / history.length).toFixed(1)
     : "N/A";
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 15 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
+  };
+
   return (
-    <div className="bg-[#0c0e12] cp-font-body text-[#f6f6fc] min-h-screen py-24 px-[80px] relative flex flex-col items-center overflow-x-hidden selection:bg-[#00fd87] selection:text-[#004621]">
-      {/* Background Layering */}
-      <div className="fixed inset-0 grid-pattern opacity-[0.05] pointer-events-none"></div>
-      <div className="fixed top-[-10%] right-[-10%] w-[600px] h-[600px] bg-[#00e3fd]/5 blur-[150px] rounded-full pointer-events-none"></div>
-      <div className="fixed bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-[#00fd87]/5 blur-[150px] rounded-full pointer-events-none"></div>
-
+    <div className="bg-[#08090a] cp-font-body text-[#f6f6fc] min-h-screen py-10 px-4 md:px-12 lg:px-32 flex flex-col items-center overflow-x-hidden relative selection:bg-primary-dim selection:text-on-primary-fixed">
+      {/* Background Atmosphere */}
+      <div className="fixed inset-0 grid-pattern opacity-[0.03] pointer-events-none"></div>
+      <div className="fixed top-0 left-0 w-full h-[600px] bg-gradient-to-b from-primary/5 to-transparent pointer-events-none -z-10"></div>
+      
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative z-10 w-full max-w-5xl"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="w-full max-w-6xl relative z-10 flex flex-col items-center"
       >
-        {/* Editorial Header Section */}
-        <header className="mb-24 flex flex-col items-center text-center">
-          <div className="px-6 py-2 rounded-xl bg-[#ff716c]/10 border border-[#ff716c]/20 mb-8">
-             <span className="cp-font-label text-[10px] font-black tracking-[0.4em] text-[#ff716c] uppercase">Protocol: Terminated</span>
-          </div>
-          
-          <h1 className="cp-font-headline text-[4.5rem] md:text-[5.5rem] font-bold tracking-tighter text-[#f6f6fc] leading-[0.9] mb-12 max-w-3xl">
-             Neural Link <span className="text-[#aaabb0]">Summary</span>
-          </h1>
+        {/* Header Unit */}
+        <header className="w-full mb-16 flex flex-col items-center text-center">
+           <motion.div variants={itemVariants} className="flex items-center gap-3 px-5 py-1.5 rounded-full border border-white/5 bg-white/[0.02] mb-10">
+              <ShieldCheck size={14} className="text-secondary" />
+              <span className="cp-font-label text-[10px] font-black uppercase tracking-[0.4em] text-white/40">Audit Protocol: Verified</span>
+           </motion.div>
+           
+           <motion.h1 variants={itemVariants} className="cp-font-headline text-[3rem] md:text-[5rem] font-black tracking-tight leading-none mb-6">
+              Neural <span className="text-primary">Performance Audit</span>
+           </motion.h1>
+           <motion.p variants={itemVariants} className="text-white/30 text-sm md:text-base max-w-2xl font-medium tracking-tight mb-16">
+              Historical analysis of semantic depth, technical accuracy, and candidate logic clusters during the CyberPulse evaluation cycle.
+           </motion.p>
 
-          {/* Core Metrics Grid */}
-          <div className="flex flex-wrap justify-center gap-8 w-full">
-            <div className="flex-1 min-w-[280px] p-8 rounded-[32px] bg-[#111318] border border-white/5 relative overflow-hidden group">
-               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00fd87]/40 to-transparent"></div>
-               <span className="text-[#aaabb0] cp-font-label text-[11px] font-bold uppercase tracking-[0.3em] mb-4 block">Aptitude Score</span>
-               <div className="flex items-end gap-2">
-                 <span className="text-6xl cp-font-headline font-bold text-[#00fd87] leading-none">{averageScore}</span>
-                 <span className="text-lg text-[#aaabb0] font-medium mb-1">/ 10</span>
-               </div>
-               <TrendingUp size={24} className="absolute bottom-8 right-8 text-[#00fd87]/20 group-hover:text-[#00fd87]/40 transition-colors" />
-            </div>
-
-            <div className="flex-1 min-w-[280px] p-8 rounded-[32px] bg-[#111318] border border-white/5 relative overflow-hidden group">
-               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00e3fd]/40 to-transparent"></div>
-               <span className="text-[#aaabb0] cp-font-label text-[11px] font-bold uppercase tracking-[0.3em] mb-4 block">Neural Path</span>
-               <div className="flex flex-col">
-                 <span className="text-3xl cp-font-headline font-bold text-[#f6f6fc] leading-tight">{userData.role || "System Architect"}</span>
-                 <span className="text-[#00e3fd] text-xs font-bold uppercase tracking-widest mt-1">Specialized Analysis</span>
-               </div>
-               <Target size={24} className="absolute bottom-8 right-8 text-[#00e3fd]/20 group-hover:text-[#00e3fd]/40 transition-colors" />
-            </div>
-
-            <div className="flex-1 min-w-[280px] p-8 rounded-[32px] bg-[#111318] border border-white/5 relative overflow-hidden group">
-               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ac89ff]/40 to-transparent"></div>
-               <span className="text-[#aaabb0] cp-font-label text-[11px] font-bold uppercase tracking-[0.3em] mb-4 block">Neural Intensity</span>
-               <span className="text-4xl cp-font-headline font-bold text-[#ac89ff] truncate max-w-full block">{userData.level.toUpperCase()}</span>
-               <Cpu size={24} className="absolute bottom-8 right-8 text-[#ac89ff]/20 group-hover:text-[#ac89ff]/40 transition-colors" />
-            </div>
-          </div>
+           {/* Telemetry Nexus: Absolute Stability via Grid */}
+           <motion.div variants={itemVariants} className="w-full p-2 rounded-[40px] bg-white/[0.03] border border-white/5 backdrop-blur-3xl shadow-2xl grid grid-cols-1 md:grid-cols-3 gap-3">
+              {[
+                { label: 'Role Context', value: userData.role || 'System Architect', color: 'text-secondary', icon: Target },
+                { label: 'Aptitude Index', value: `${averageScore}/10`, color: 'text-primary', icon: BarChart3 },
+                { label: 'Neural Depth', value: userData.level.toUpperCase(), color: 'text-tertiary', icon: Cpu }
+              ].map((metric, i) => (
+                <div key={i} className="bg-black/40 rounded-[34px] border border-white/5 p-8 flex flex-col items-start gap-4 transition-all hover:bg-white/[0.02] group overflow-hidden">
+                   <div className="flex items-center gap-3">
+                      <metric.icon size={16} className={`${metric.color} opacity-40 group-hover:opacity-100 transition-opacity`} />
+                      <span className="text-white/30 cp-font-label text-[10px] font-black uppercase tracking-[0.3em]">{metric.label}</span>
+                   </div>
+                   <span className={`text-2xl md:text-3xl cp-font-headline font-black tracking-tight ${metric.color} truncate w-full text-left`}>
+                      {metric.value}
+                   </span>
+                </div>
+              ))}
+           </motion.div>
         </header>
 
-        {/* Detailed Assessment Nodes */}
-        <div className="space-y-12 mb-24">
-          <div className="flex items-center gap-4 px-2 mb-8">
-             <div className="w-12 h-px bg-gradient-to-r from-transparent to-[#46484d]"></div>
-             <span className="text-[#aaabb0] cp-font-label text-[11px] font-black uppercase tracking-[0.4em]">Protocol Node Logs</span>
-             <div className="flex-1 h-px bg-gradient-to-r from-[#46484d] to-transparent"></div>
-          </div>
+        {/* Audit Nodes Timeline */}
+        <main className="w-full mb-32 space-y-12">
+           <motion.div variants={itemVariants} className="flex items-center gap-8 px-4 mb-4">
+              <span className="cp-font-label text-[10px] font-black uppercase tracking-[0.5em] text-white/20">Segmented Audit Logs</span>
+              <div className="flex-1 h-px bg-white/5"></div>
+           </motion.div>
 
-          {history.map((item, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="p-10 bg-[#171a1f]/40 backdrop-blur-3xl rounded-[40px] border border-white/5 relative group transition-all duration-500 hover:bg-[#171a1f]/60"
-            >
-              <div className="flex flex-col md:flex-row justify-between items-start gap-10">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="w-8 h-8 rounded-lg bg-[#23262c] flex items-center justify-center text-[11px] font-black text-[#00e3fd]">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-[#aaabb0] cp-font-label text-[10px] font-bold uppercase tracking-[0.3em]">Query Sequence</span>
-                  </div>
-                  <h3 className="text-3xl cp-font-headline font-bold text-[#f6f6fc] leading-tight tracking-tight mb-8">
-                    {item.question}
-                  </h3>
+           <div className="space-y-12">
+              {history.map((item, i) => (
+                <motion.div 
+                   key={i}
+                   variants={itemVariants}
+                   className="w-full rounded-[48px] bg-white/[0.01] border border-white/5 p-1 flex flex-col relative group overflow-hidden"
+                >
+                   {/* Node Background Shimmer */}
+                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 -z-10"></div>
+                   
+                   <div className="p-8 md:p-14 flex flex-col gap-12">
+                      {/* Segment Header */}
+                      <div className="flex flex-col md:flex-row justify-between items-start gap-10">
+                         <div className="flex-1 space-y-8">
+                            <div className="flex items-center gap-4">
+                               <div className="w-12 h-12 rounded-[18px] bg-white/5 border border-white/10 flex items-center justify-center cp-font-headline font-black text-secondary">
+                                  {String(i + 1).padStart(2, '0')}
+                               </div>
+                               <div>
+                                  <span className="text-white/20 cp-font-label text-[9px] font-bold uppercase tracking-[0.3em] block">Segment Identifier</span>
+                                  <span className="text-white/60 text-[10px] font-black uppercase tracking-wider">Node: 0x{Math.random().toString(16).slice(2, 6).toUpperCase()}</span>
+                               </div>
+                            </div>
+                            <h3 className="text-2xl md:text-4xl cp-font-headline font-bold text-white tracking-tight leading-tight max-w-4xl">
+                               "{item.question}"
+                            </h3>
+                         </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-6 rounded-2xl bg-[#0c0e12]/60 border border-white/5">
-                      <div className="flex items-center gap-2 mb-4">
-                        <CheckCircle2 size={16} className="text-[#00fd87]" />
-                        <span className="text-[10px] cp-font-label font-bold text-[#aaabb0] uppercase tracking-widest">Oracle Feedback</span>
+                         {/* Score Badge */}
+                         <div className="flex flex-col items-center gap-2 p-6 rounded-[32px] bg-white/5 border border-white/10 min-w-[120px]">
+                            <span className="text-white/30 cp-font-label text-[9px] font-black uppercase tracking-widest">Efficiency</span>
+                            <span className="text-4xl cp-font-headline font-black text-primary">{item.score}</span>
+                            <div className="w-12 h-1 bg-primary/20 rounded-full overflow-hidden">
+                               <motion.div initial={{ width: 0 }} whileInView={{ width: `${item.score * 10}%` }} className="h-full bg-primary" />
+                            </div>
+                         </div>
                       </div>
-                      <p className="text-sm text-[#f6f6fc]/80 italic leading-relaxed">
-                        "{item.feedback}"
-                      </p>
-                    </div>
 
-                    <div className="p-6 rounded-2xl bg-[#0c0e12]/60 border border-white/5">
-                      <div className="flex items-center gap-2 mb-4">
-                        <Zap size={16} className="text-[#00e3fd]" />
-                        <span className="text-[10px] cp-font-label font-bold text-[#aaabb0] uppercase tracking-widest">Technical Precision</span>
+                      {/* Analysis Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                         <div className="p-8 rounded-[32px] bg-black/40 border border-white/5 space-y-4 group/box hover:border-primary/20 transition-colors">
+                            <div className="flex items-center gap-3 text-primary">
+                               <CheckCircle2 size={16} />
+                               <span className="cp-font-label text-[10px] font-black uppercase tracking-[0.3em]">Oracle Evaluation</span>
+                            </div>
+                            <p className="text-base text-white/60 font-medium italic leading-relaxed">
+                               "{item.feedback}"
+                            </p>
+                         </div>
+                         <div className="p-8 rounded-[32px] bg-black/40 border border-white/5 space-y-4 group/box hover:border-secondary/20 transition-colors">
+                            <div className="flex items-center gap-3 text-secondary">
+                               <Zap size={16} />
+                               <span className="cp-font-label text-[10px] font-black uppercase tracking-[0.3em]">Technical Details</span>
+                            </div>
+                            <p className="text-sm text-white/40 leading-relaxed font-medium">
+                               {item.technicalDetails || "No further technical divergence detected. Response remains within expected accuracy thresholds."}
+                            </p>
+                         </div>
                       </div>
-                      <p className="text-sm text-[#f6f6fc]/80 leading-relaxed">
-                        {item.technicalDetails || "Analysis indicates high-fidelity response pattern with optimal keyword density."}
-                      </p>
-                    </div>
-                  </div>
-                </div>
 
-                <div className="md:w-32 flex flex-col items-center">
-                   <div className="w-24 h-24 rounded-full bg-[#111318] border-2 border-[#00fd87]/20 flex items-center justify-center shadow-[0_0_40px_rgba(0,253,135,0.1)] relative">
-                      <div className="flex flex-col items-center">
-                         <span className="text-3xl cp-font-headline font-bold text-[#00fd87]">{item.score}</span>
-                         <span className="text-[9px] text-[#aaabb0] font-black uppercase">Ref-Rating</span>
+                      {/* Golden Answer Fragment */}
+                      <div className="pt-8 border-t border-white/5 flex flex-col gap-6">
+                         <div className="flex items-center gap-4">
+                             <div className="w-px h-6 bg-tertiary"></div>
+                             <span className="text-tertiary cp-font-label text-[10px] font-black uppercase tracking-[0.4em]">Synthetic Benchmark Response</span>
+                         </div>
+                         <div className="p-8 rounded-[32px] bg-tertiary/5 border border-tertiary/10 text-sm md:text-base text-white/40 leading-relaxed font-medium pb-10 relative overflow-hidden">
+                            "{item.idealAnswer}"
+                            <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-tertiary/20 to-transparent"></div>
+                         </div>
                       </div>
-                      {/* Radial Progress Mock */}
-                      <svg className="absolute inset-[-4px] w-[104px] h-[104px] -rotate-90">
-                         <circle 
-                            cx="52" cy="52" r="48" 
-                            fill="transparent" 
-                            stroke="currentColor" 
-                            strokeWidth="4"
-                            strokeDasharray={`${(item.score / 10) * 301.59} 301.59`}
-                            className="text-[#00fd87] opacity-40"
-                         />
-                      </svg>
                    </div>
-                </div>
+                </motion.div>
+              ))}
+           </div>
+        </main>
+
+        {/* Global Action Terminal */}
+        <motion.div variants={itemVariants} className="w-full p-12 md:p-24 rounded-[80px] bg-white/[0.03] border border-white/5 backdrop-blur-3xl flex flex-col items-center justify-center gap-14 text-center relative overflow-hidden">
+           <div className="absolute inset-0 grid-pattern opacity-[0.05] -z-10"></div>
+           <div className="space-y-4">
+              <h2 className="text-3xl md:text-5xl cp-font-headline font-black text-white tracking-tight italic">Cycle Complete.</h2>
+              <p className="text-white/40 text-sm md:text-base font-medium max-w-lg mx-auto">Neural indices have been archived. Ready to initiate the next simulation iteration.</p>
+           </div>
+           
+           <div className="flex flex-col md:flex-row items-center gap-8 justify-center">
+              <button 
+                onClick={onRestart}
+                className="px-12 py-5 rounded-3xl bg-primary text-on-primary-fixed cp-font-headline font-black text-xl tracking-tight shadow-[0_20px_60px_rgba(0,253,135,0.3)] hover:scale-[1.05] active:scale-95 transition-all flex items-center gap-4 group"
+              >
+                Re-Initialize Link <ArrowRight className="group-hover:translate-x-2 transition-transform" />
+              </button>
+              <button className="px-10 py-5 rounded-3xl bg-white/10 border border-white/10 text-white cp-font-label font-black text-xs uppercase tracking-widest hover:bg-white/20 transition-all flex items-center gap-3">
+                <Download size={16} /> Export Dossier
+              </button>
+           </div>
+        </motion.div>
+
+        {/* Terminal Footer */}
+        <footer className="w-full mt-32 pb-20 border-t border-white/5 pt-16 flex flex-col md:flex-row justify-between items-center gap-10 opacity-30">
+           <div className="flex flex-wrap justify-center gap-10">
+              <div className="flex items-center gap-3">
+                 <Lock size={12} className="text-primary" />
+                 <span className="cp-font-label text-[10px] font-black uppercase tracking-widest">Protocol: Encrypted</span>
               </div>
-
-              {/* Target Response Fragment */}
-              <div className="mt-10 pt-8 border-t border-white/5">
-                 <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] cp-font-label font-bold text-[#ac89ff] uppercase tracking-widest">Gold-Standard Benchmark</span>
-                    <ChevronRight size={14} className="text-[#ac89ff]" />
-                 </div>
-                 <div className="p-5 rounded-2xl bg-[#0c0e12]/80 border border-[#ac89ff]/10 text-xs text-[#aaabb0] leading-relaxed cp-font-body">
-                    {item.idealAnswer}
-                 </div>
+              <div className="flex items-center gap-3">
+                 <Activity size={12} className="text-secondary" />
+                 <span className="cp-font-label text-[10px] font-black uppercase tracking-widest">Network: Nominal</span>
               </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Global Action Footer */}
-        <div className="flex flex-col items-center gap-8 py-12">
-          <div className="text-center space-y-2">
-             <p className="text-[#aaabb0] text-sm font-medium">Ready for another simulation cycle?</p>
-             <p className="text-[#46484d] text-[11px] uppercase tracking-widest">All telemetry data will be cached for historical comparison.</p>
-          </div>
-          
-          <button 
-            onClick={onRestart}
-            className="group relative px-16 py-6 rounded-2xl bg-[#00fd87] text-[#004621] cp-font-headline font-black text-xl tracking-tight transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] shadow-[0_20px_50px_rgba(0,253,135,0.3)] overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 opacity-20"></div>
-            <span className="relative z-10 flex items-center gap-4">
-               Re-Initialize Link <ArrowRight className="group-hover:translate-x-2 transition-transform duration-500" />
-            </span>
-          </button>
-        </div>
-
-        <footer className="mt-32 pt-12 border-t border-white/5 flex justify-between items-center opacity-40 grayscale">
-          <div className="flex items-center gap-6">
-             <span className="text-[10px] cp-font-label font-bold uppercase tracking-[0.2em] text-[#aaabb0]">Neural Ver: 8.4.1-PRIME</span>
-             <div className="w-1.5 h-1.5 rounded-full bg-[#00fd87]"></div>
-             <span className="text-[10px] cp-font-label font-bold uppercase tracking-[0.2em] text-[#aaabb0]">Server Status: Nominal</span>
-          </div>
-          <span className="text-[10px] cp-font-headline font-bold text-[#f6f6fc]">CyberPulse AI System © 2026</span>
+           </div>
+           <span className="cp-font-headline text-xs font-bold text-white/50 tracking-[0.2em] font-black mb-10 md:mb-0">
+             © 2026 CYBERPULSE INTELLIGENCE SYSTEMS | [CORE_V2.9]
+           </span>
         </footer>
       </motion.div>
+
+      {/* Finishing Radiant Highlights (Atmospheric) */}
+      <div className="fixed bottom-0 right-0 w-[500px] h-[500px] bg-secondary/5 blur-[180px] rounded-full -z-20 pointer-events-none"></div>
     </div>
   );
 };
