@@ -5,7 +5,8 @@ import SetupScreen from './components/SetupScreen'
 import InterviewScreen from './components/InterviewScreen'
 import SummaryScreen from './components/SummaryScreen'
 
-const SOCKET_URL = "http://localhost:5000";
+// @ts-ignore
+const SOCKET_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 export const SILENCE_CONFIG = {
   THRESHOLD: 2000,   // ms of silence before auto-submit
   SENSITIVITY: 8     // volume floor (0-100)
@@ -20,7 +21,7 @@ function App() {
   const [interimTranscript, setInterimTranscript] = useState("");
   const [isRecording, setIsRecording] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [silenceProgress, setSilenceProgress] = useState(0); 
+  const [silenceProgress, setSilenceProgress] = useState(0);
   const [history, setHistory] = useState<any[]>([]);
   const [timer, setTimer] = useState("00:00");
   const [startTime, setStartTime] = useState<number | null>(null);
@@ -34,7 +35,7 @@ function App() {
   const isSilentRef = useRef<boolean>(true);
   const [isAiSpeaking, setIsAiSpeaking] = useState(false);
   const isAiSpeakingRef = useRef<boolean>(false);
-  const isInitialSequenceRef = useRef(true); 
+  const isInitialSequenceRef = useRef(true);
   const [activeSpeechInfo, setActiveSpeechInfo] = useState<{ text: string, duration: number } | null>(null);
   const [currentQuestionStartTime, setCurrentQuestionStartTime] = useState<number | null>(null);
   const [questionDuration, setQuestionDuration] = useState("00:00");
@@ -113,7 +114,7 @@ function App() {
 
     const playNextAudio = async () => {
       if (audioQueueRef.current.length === 0 || isPlayingRef.current) return;
-      
+
       const item = audioQueueRef.current.shift();
       if (!item) return;
 
@@ -143,12 +144,12 @@ function App() {
         setActiveSpeechInfo(null);
         isPlayingRef.current = false;
         URL.revokeObjectURL(url);
-        
+
         if (isInitialSequenceRef.current && audioQueueRef.current.length === 0) {
           isInitialSequenceRef.current = false;
           startRecording();
         }
-        playNextAudio(); 
+        playNextAudio();
       };
 
       try {
@@ -192,7 +193,7 @@ function App() {
 
   const startInterview = async () => {
     if (!userData.name || !userData.role) return;
-    
+
     try {
       const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
       if (ctx.state === 'suspended') await ctx.resume();
@@ -266,9 +267,9 @@ function App() {
   const endInterview = () => {
     setStep('summary');
     if (mediaRecorderRef.current) {
-        mediaRecorderRef.current.stop();
-        mediaRecorderRef.current.stream.getTracks().forEach(t => t.stop());
-        mediaRecorderRef.current = null;
+      mediaRecorderRef.current.stop();
+      mediaRecorderRef.current.stream.getTracks().forEach(t => t.stop());
+      mediaRecorderRef.current = null;
     }
     setIsRecording(false);
   };
@@ -277,7 +278,7 @@ function App() {
     <div className="min-h-screen bg-surface">
       <AnimatePresence mode="wait">
         {step === 'welcome' && (
-          <SetupScreen 
+          <SetupScreen
             key="setup"
             userData={userData}
             setUserData={setUserData}
@@ -288,7 +289,7 @@ function App() {
         )}
 
         {step === 'interview' && (
-          <InterviewScreen 
+          <InterviewScreen
             key="interview"
             state={isAiSpeaking ? 'speaking' : isSubmitting ? 'processing' : (isRecording && !isSilentRef.current) ? 'listening' : 'idle'}
             currentQuestion={currentQuestion}
@@ -307,7 +308,7 @@ function App() {
         )}
 
         {step === 'summary' && (
-          <SummaryScreen 
+          <SummaryScreen
             key="summary"
             history={history}
             userData={userData}

@@ -28,12 +28,12 @@ const SummaryScreen: React.FC<SummaryScreenProps> = ({ history, userData, onRest
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+  } as const;
 
   const itemVariants = {
     hidden: { opacity: 0, y: 15 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-  };
+  } as const;
 
   return (
     <div className="bg-[#08090a] cp-font-body text-[#f6f6fc] min-h-screen py-10 px-4 md:px-12 lg:px-32 flex flex-col items-center overflow-x-hidden relative selection:bg-primary-dim selection:text-on-primary-fixed">
