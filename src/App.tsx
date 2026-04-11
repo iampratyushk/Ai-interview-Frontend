@@ -252,7 +252,7 @@ function App() {
   };
 
   const handleManualSubmit = () => {
-    if (!transcript && !interimTranscript) return;
+    if (isSubmitting || (!transcript && !interimTranscript)) return;
     setIsSubmitting(true);
     socketRef.current?.emit('submit-answer', {
       question: currentQuestion,
@@ -275,7 +275,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="app-root">
       <AnimatePresence mode="wait">
         {step === 'welcome' && (
           <SetupScreen
