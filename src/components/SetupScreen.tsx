@@ -17,6 +17,7 @@ const SetupScreen: React.FC<SetupScreenProps> = ({
   onStart,
 }) => {
   const roles = [
+    'Select a role',
     "Laravel Developer",
     "Javascript Developer"
   ];
